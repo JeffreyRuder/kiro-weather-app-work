@@ -21,7 +21,7 @@ function showMessage(text) {
 }
 
 async function geocodeCity(city) {
-  const url = 'https://nominatim.openstreetmap.org/search?q=' + encodeURIComponent(city) +
+  const url = 'https://geocoding.geo.census.gov/geocoder/locations/invalid?q=' + encodeURIComponent(city) +
     '&countrycodes=us&format=json&limit=1';
   let results;
   try {
