@@ -59,7 +59,9 @@ All components are plain functions in `app.js`.
   | sunny, clear, fair | ☀️ |
   | no match | 🌡️ (default) |
 
-- `renderWeather(city, place, periods)`: Writes the result area. It shows the heading with the entered city name and resolved location name. It shows Current_Conditions from `periods[0]` (icon, temperature and unit, `shortForecast`, wind speed and direction). It builds the Forecast_Table from `periods.slice(0, 10)`, with one row per period holding name, temperature with unit, short forecast, and icon (Req 2.2, 3.1, 3.2, 4.1).
+- `renderWeather(city, place, periods)`: Writes the result area. It shows the heading with the entered city name and resolved location name. It shows Current_Conditions from `periods[0]` as a `dl` list of `dt` labels and `dd` values (icon, temperature and unit, `shortForecast`, wind speed and direction). It builds the Forecast_Table from `periods.slice(0, 10)`, with one row per period holding name, temperature with unit, short forecast, and icon (Req 2.2, 3.1, 3.2, 4.1).
+- `formatTemp(p)`: Converts `p.temperature` from `p.temperatureUnit` to the selected unit (module variable `useCelsius`, default false), rounds it, and returns text such as `72°F` (Req 6.2).
+- `handleToggle()`: Flips `useCelsius`, updates the button label, and calls `renderWeather` again with the last rendered arguments (Req 6.1 to 6.3).
 - `showMessage(text)`: Writes text to the status element.
 
 Setting `textContent` for API-supplied strings, rather than `innerHTML`, avoids injecting markup from responses or user input. The table is built with `createElement` and `textContent`.

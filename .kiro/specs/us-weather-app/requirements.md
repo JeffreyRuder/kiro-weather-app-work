@@ -77,3 +77,10 @@ Delivery notes for later phases: the implementation plan contains no more than 6
 2. WHEN the Start_Script is run, THE Start_Script SHALL start the HTTP_Server on port 8080 as a background process using `python3 -m http.server 8080`.
 3. THE Weather_App SHALL implement its logic without caching, classes, or interfaces.
 4. WHEN the command `node --check` is run on the JavaScript file, THE command SHALL report no syntax errors.
+
+### Requirement 6: Switch Temperature Units
+**User Story:** As a User, I want to switch between Celsius and Fahrenheit, so that I can read temperatures in the unit I prefer.
+#### Acceptance Criteria
+1. THE Weather_App SHALL provide a toggle button that switches the displayed temperature unit between Fahrenheit and Celsius, with Fahrenheit as the default.
+2. WHEN the User activates the toggle button, THE Weather_App SHALL convert the temperatures in the Current_Conditions and the Forecast_Table to the selected unit, rounded to whole degrees, without a new request to the NWS_API.
+3. WHEN the User submits a new city name, THE Weather_App SHALL display temperatures in the currently selected unit.

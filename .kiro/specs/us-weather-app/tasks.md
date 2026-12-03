@@ -51,6 +51,10 @@ Build the app in plain HTML and JavaScript with no classes, interfaces, or cachi
   - In `index.html` styles (or an existing stylesheet if one is used), add a rule so `td` elements have a few px (for example 8px) of `padding-inline-start` and `padding-inline-end`.
   - Keep it simple. Use relative paths if a stylesheet is added.
 
+- [x] 9. Add Celsius/Fahrenheit toggle
+  - Add a `unit-toggle` button to `index.html`. In `app.js`, add `formatTemp` and `handleToggle`, and use `formatTemp` for the current temperature and each table row.
+  - Run `node --check app.js`.
+  - _Requirements: 6.1, 6.2, 6.3_
 ## Notes
 
 - There are no optional tasks. Testing is limited to `node --check app.js`, per the project steering file.

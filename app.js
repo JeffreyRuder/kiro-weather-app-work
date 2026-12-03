@@ -1,3 +1,21 @@
+let useCelsius = false;
+let lastWeather = null;
+function formatTemp(p) {
+  let value = p.temperature;
+  if (useCelsius && p.temperatureUnit === 'F') {
+    value = (value - 32) * 5 / 9;
+  } else if (!useCelsius && p.temperatureUnit === 'C') {
+    value = value * 9 / 5 + 32;
+  }
+  return Math.round(value) + '\u00B0' + (useCelsius ? 'C' : 'F');
+}
+function handleToggle() {
+  useCelsius = !useCelsius;
+  document.getElementById('unit-toggle').textContent = useCelsius ? 'Show \u00B0F' : 'Show \u00B0C';
+  if (lastWeather) {
+    renderWeather(lastWeather.city, lastWeather.place, lastWeather.periods);
+  }
+}
 function showMessage(text) {
   document.getElementById('status').textContent = text;
 }
@@ -72,6 +90,7 @@ function getPeriodLabel(p) {
 }
 
 function renderWeather(city, place, periods) {
+  lastWeather = { city: city, place: place, periods: periods };
   const result = document.getElementById('result');
   result.textContent = '';
   const current = periods[0];
@@ -80,22 +99,21 @@ function renderWeather(city, place, periods) {
   heading.textContent = 'Weather for ' + city;
   result.appendChild(heading);
 
-  const location = document.createElement('p');
-  location.textContent = 'Location: ' + place;
-  result.appendChild(location);
-
-  const temp = document.createElement('p');
-  temp.textContent = 'Temperature: ' + current.temperature + '\u00B0' + current.temperatureUnit;
-  result.appendChild(temp);
-
-  const conditions = document.createElement('p');
-  conditions.textContent = 'Conditions: ' + getIcon(current.shortForecast) + ' ' + current.shortForecast;
-  result.appendChild(conditions);
-
-  const wind = document.createElement('p');
-  wind.textContent = 'Wind: ' + current.windSpeed + ' ' + current.windDirection;
-  result.appendChild(wind);
-
+  const details = document.createElement('dl');
+  [
+    ['Location', place],
+    ['Temperature', formatTemp(current)],
+    ['Conditions', getIcon(current.shortForecast) + ' ' + current.shortForecast],
+    ['Wind', current.windSpeed + ' ' + current.windDirection]
+  ].forEach(function (item) {
+    const dt = document.createElement('dt');
+    dt.textContent = item[0];
+    const dd = document.createElement('dd');
+    dd.textContent = item[1];
+    details.appendChild(dt);
+    details.appendChild(dd);
+  });
+  result.appendChild(details);
   const table = document.createElement('table');
   table.id = 'forecast-table';
   const headRow = document.createElement('tr');
@@ -107,7 +125,7 @@ function renderWeather(city, place, periods) {
   table.appendChild(headRow);
   periods.slice(0, 10).forEach(function (p) {
     const row = document.createElement('tr');
-    [getPeriodLabel(p), p.temperature + '\u00B0' + p.temperatureUnit, p.shortForecast, getIcon(p.shortForecast)].forEach(function (text) {
+    [getPeriodLabel(p), formatTemp(p), p.shortForecast, getIcon(p.shortForecast)].forEach(function (text) {
       const td = document.createElement('td');
       td.textContent = text;
       row.appendChild(td);
@@ -121,6 +139,7 @@ async function handleSubmit(event) {
   event.preventDefault();
   const result = document.getElementById('result');
   result.textContent = '';
+  lastWeather = null;
   const city = document.getElementById('city-input').value.trim();
   if (!city) {
     showMessage('Please enter a city name.');
@@ -142,3 +161,4 @@ async function handleSubmit(event) {
 }
 
 document.getElementById('search-form').addEventListener('submit', handleSubmit);
+document.getElementById('unit-toggle').addEventListener('click', handleToggle);

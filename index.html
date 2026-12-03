@@ -9,6 +9,9 @@
       padding-inline-start: 8px;
       padding-inline-end: 8px;
     }
+    #unit-toggle {
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -17,6 +20,7 @@
     <input type="text" id="city-input" placeholder="Enter a US city" aria-label="City name">
     <button type="submit">Get Weather</button>
   </form>
+  <button type="button" id="unit-toggle">Show &deg;C</button>
   <p id="status"></p>
   <div id="result"></div>
   <script src="app.js"></script>
