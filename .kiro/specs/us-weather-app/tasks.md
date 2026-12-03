@@ -43,6 +43,14 @@ Build the app in plain HTML and JavaScript with no classes, interfaces, or cachi
   - Take the date from the `startTime` string itself (the local date at the forecast location) rather than converting through the browser's time zone.
   - Run `node --check app.js`.
 
+- [x] 7. Write README.md
+  - Create `/awslabs/README.md` explaining that this app is being created in the context of a spec-driven development workshop provided by Amazon Web Services, and that it illustrates how Kiro facilitates spec-driven development by using spec files that apply EARS syntax.
+  - Briefly describe the app, the spec files in `.kiro/specs/us-weather-app/` (requirements, design, tasks), the steering file, and how to run it (`./start.sh`, then open port 8080 with a trailing slash behind a proxy).
+
+- [x] 8. Add td inline padding
+  - In `index.html` styles (or an existing stylesheet if one is used), add a rule so `td` elements have a few px (for example 8px) of `padding-inline-start` and `padding-inline-end`.
+  - Keep it simple. Use relative paths if a stylesheet is added.
+
 ## Notes
 
 - There are no optional tasks. Testing is limited to `node --check app.js`, per the project steering file.
